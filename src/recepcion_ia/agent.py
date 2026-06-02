@@ -40,6 +40,13 @@ class Outcome(str, Enum):
     """Se derivó a una persona (urgencia o petición del llamante)."""
 
 
+_URGENCY_NEGATIONS = (
+    "no es urgente",
+    "no urgente",
+    "nada urgente",
+    "sin urgencia",
+    "no corre prisa",
+)
 _AFFIRMATIVE = ("si", "sí", "correcto", "vale", "ok", "okay", "eso es", "exacto", "perfecto")
 _NEGATIVE = ("no", "incorrecto", "mal", "error", "está mal", "esta mal")
 # Móvil o fijo español (9 dígitos, empieza por 6/7/8/9), con separadores libres
@@ -199,6 +206,15 @@ class ReceptionistAgent:
     # -- detección -------------------------------------------------------
 
     def _detects_urgency(self, normalized: str) -> bool:
+        # Si el llamante niega la urgencia («no es urgente»), no derivamos solo por
+        # la palabra «urgente»: exigimos una señal clínica fuerte (sangra, no
+        # respira, mucho dolor...). Derivar de más es preferible a derivar de
+        # menos, pero un «no es urgente» suelto no debería disparar el handoff.
+        if _contains_any(normalized, _URGENCY_NEGATIONS):
+            hard_signals = tuple(
+                kw for kw in self._config.urgency_keywords if kw not in ("urgente", "urgencia")
+            )
+            return _contains_any(normalized, hard_signals)
         return _contains_any(normalized, self._config.urgency_keywords)
 
     def _detects_human_request(self, normalized: str) -> bool:

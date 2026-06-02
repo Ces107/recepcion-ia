@@ -49,6 +49,25 @@ def test_urgency_triggers_handoff_and_still_takes_phone() -> None:
     assert final.captured.phone == "666555444"
 
 
+def test_negated_urgency_does_not_handoff() -> None:
+    # "no es urgente" no debe disparar la derivación por urgencia (TD-001).
+    agent = _agent(Vertical.DENTAL)
+    agent.start()
+    turn = agent.respond("no es urgente, solo quería pedir cita")
+    assert agent.state.phase is Phase.ASK_NAME  # siguió el flujo normal
+    assert not turn.finished
+
+
+def test_negated_urgency_with_hard_signal_still_handoffs() -> None:
+    # Pero si hay una señal clínica fuerte, deriva aunque diga "no es urgente".
+    agent = _agent(Vertical.VETERINARIO)
+    agent.start()
+    turn = agent.respond("no es urgente pero mi perro no respira bien")
+    assert agent.state.phase is Phase.ASK_PHONE
+    assert agent.state.urgent is True
+    assert not turn.finished
+
+
 def test_human_request_handoff() -> None:
     agent = _agent(Vertical.PELUQUERIA)
     agent.start()
