@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recepción IA — demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📞</span>
+      <div>
+        <h1>Recepción IA</h1>
+        <p class="tagline">La llamada que hoy se pierde, mañana es una cita.</p>
+      </div>
+    </div>
+    <div class="config">
+      <label>
+        Negocio
+        <input id="businessName" type="text" value="Clínica Dental Sonríe" maxlength="120" />
+      </label>
+      <label>
+        Tipo
+        <select id="vertical">
+          <option value="dental">Clínica dental</option>
+          <option value="fisio">Fisioterapia</option>
+          <option value="veterinario">Veterinario</option>
+          <option value="peluqueria">Peluquería</option>
+        </select>
+      </label>
+      <label class="voice-toggle">
+        <input id="voiceToggle" type="checkbox" checked /> Voz
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="phone" aria-label="Llamada">
+      <div class="phone-head">
+        <span id="status" class="status idle">En espera</span>
+        <button id="startBtn" class="primary">▶ Simular llamada entrante</button>
+      </div>
+
+      <div id="transcript" class="transcript" aria-live="polite"></div>
+
+      <div class="quick" id="quickReplies"></div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <button type="button" id="micBtn" class="mic" title="Hablar" disabled>🎤</button>
+        <input id="userInput" type="text" placeholder="Escriba lo que diría quien llama…" disabled />
+        <button type="submit" id="sendBtn" class="primary" disabled>Enviar</button>
+      </form>
+    </section>
+
+    <aside class="calls" aria-label="Llamadas salvadas">
+      <div class="calls-head">
+        <h2>Llamadas salvadas</h2>
+        <span id="callCount" class="badge">0</span>
+      </div>
+      <p class="calls-sub">Cada tarjeta es una llamada que antes se habría perdido. Esto es lo que recibe el negocio por WhatsApp.</p>
+      <div id="callsList" class="calls-list"></div>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span>Demo local · sin coste · los datos se quedan en este ordenador</span>
+    <span>Aviso RGPD en el segundo 0 · solo nombre, teléfono y motivo</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
